@@ -1,36 +1,36 @@
 package com.example.demo;
 
 import org.springframework.web.bind.annotation.*;
-import java.util.*;
+import java.util.List;
 
 @RestController
 @RequestMapping("/employees")
 public class EmployeeController {
 
-    private List<Employee> employees = new ArrayList<>();
+    private final EmployeeService employeeService;
+
+    public EmployeeController(EmployeeService employeeService) {
+        this.employeeService = employeeService;
+    }
 
     @GetMapping
     public List<Employee> getAllEmployees() {
-        return employees;
+        return employeeService.getAllEmployees();
     }
 
     @PostMapping
     public Employee addEmployee(@RequestBody Employee employee) {
-        employees.add(employee);
-        return employee;
+        return employeeService.addEmployee(employee);
     }
 
     @GetMapping("/{id}")
     public Employee getEmployeeById(@PathVariable int id) {
-        return employees.stream()
-                .filter(e -> e.getId() == id)
-                .findFirst()
-                .orElse(null);
+        return employeeService.getEmployeeById(id);
     }
 
     @DeleteMapping("/{id}")
     public String deleteEmployee(@PathVariable int id) {
-        employees.removeIf(e -> e.getId() == id);
-        return "Employee deleted successfully";
+        boolean deleted = employeeService.deleteEmployee(id);
+        return deleted ? "Employee deleted successfully" : "Employee not found";
     }
 }
