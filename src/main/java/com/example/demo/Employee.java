@@ -1,37 +1,51 @@
-
 package com.example.demo;
 
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
+public class Employee {
 
-@RestController
-@RequestMapping("/api/employees")
-public class EmployeeController {
+    private int id;
+    private String name;
+    private String department;
+    private double salary;
 
-    private final EmployeeService employeeService;
-
-    public EmployeeController(EmployeeService employeeService) {
-        this.employeeService = employeeService;
+    public Employee() {
     }
 
-    @GetMapping
-    public List<Employee> getAllEmployees() {
-        return employeeService.getAllEmployees();
+    public Employee(int id, String name, String department, double salary) {
+        this.id = id;
+        this.name = name;
+        this.department = department;
+        this.salary = salary;
     }
 
-    @PostMapping
-    public Employee addEmployee(@RequestBody Employee employee) {
-        return employeeService.addEmployee(employee);
+    public int getId() {
+        return id;
     }
 
-    @GetMapping("/{id}")
-    public Employee getEmployeeById(@PathVariable int id) {
-        return employeeService.getEmployeeById(id);
+    public void setId(int id) {
+        this.id = id;
     }
 
-    @DeleteMapping("/{id}")
-    public String deleteEmployee(@PathVariable int id) {
-        boolean deleted = employeeService.deleteEmployee(id);
-        return deleted ? "Employee deleted successfully" : "Employee not found";
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
+    }
+
+    public double getSalary() {
+        return salary;
+    }
+
+    public void setSalary(double salary) {
+        this.salary = salary;
     }
 }
