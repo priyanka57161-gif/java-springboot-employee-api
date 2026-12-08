@@ -1,31 +1,53 @@
 package com.example.demo;
 
 import org.springframework.stereotype.Service;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class EmployeeService {
 
-    private final List<Employee> employees = new ArrayList<>();
+    private final EmployeeRepository employeeRepository;
+
+    public EmployeeService(EmployeeRepository employeeRepository) {
+        this.employeeRepository = employeeRepository;
+    }
 
     public List<Employee> getAllEmployees() {
-        return employees;
+        return employeeRepository.findAll();
     }
 
     public Employee addEmployee(Employee employee) {
-        employees.add(employee);
-        return employee;
+        return employeeRepository.save(employee);
     }
 
     public Employee getEmployeeById(int id) {
-        return employees.stream()
-                .filter(e -> e.getId() == id)
-                .findFirst()
-                .orElse(null);
+        return employeeRepository.findById(id).orElse(null);
+    }
+
+    public Employee updateEmployee(int id, Employee updatedEmployee) {
+        Optional<Employee> existingEmployee =
+                employeeRepository.findById(id);
+
+        if (existingEmployee.isPresent()) {
+            Employee employee = existingEmployee.get();
+
+            employee.setName(updatedEmployee.getName());
+            employee.setDepartment(updatedEmployee.getDepartment());
+            employee.setSalary(updatedEmployee.getSalary());
+
+            return employeeRepository.save(employee);
+        }
+
+        return null;
     }
 
     public boolean deleteEmployee(int id) {
-        return employees.removeIf(e -> e.getId() == id);
+        if (employeeRepository.existsById(id)) {
+            employeeRepository.deleteById(id);
+            return true;
+        }
+
+        return false;
     }
 }
