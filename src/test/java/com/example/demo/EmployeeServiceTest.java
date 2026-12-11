@@ -1,4 +1,3 @@
-
 package com.example.demo;
 
 import org.junit.jupiter.api.Test;
@@ -60,8 +59,32 @@ class EmployeeServiceTest {
     }
 
     @Test
+    void testUpdateEmployee() {
+        Employee existing =
+                new Employee(1, "Priya", "IT", 30000);
+
+        Employee updated =
+                new Employee(1, "Priya", "HR", 35000);
+
+        when(employeeRepository.findById(1))
+                .thenReturn(Optional.of(existing));
+
+        when(employeeRepository.save(existing))
+                .thenReturn(existing);
+
+        Employee result =
+                employeeService.updateEmployee(1, updated);
+
+        assertEquals("HR", result.getDepartment());
+        assertEquals(35000, result.getSalary());
+
+        verify(employeeRepository).save(existing);
+    }
+
+    @Test
     void testDeleteEmployee() {
-        when(employeeRepository.existsById(1)).thenReturn(true);
+        when(employeeRepository.existsById(1))
+                .thenReturn(true);
 
         boolean result = employeeService.deleteEmployee(1);
 
